@@ -90,7 +90,7 @@ def _validate_function(function: MIRFunction) -> None:
             raise _unsupported(function, block.id, "exception edge")
         for instruction in block.instructions:
             op = instruction.op
-            if op not in {"const", "copy", "binary", "unary", "logical_not", "phi", "value_phi", "discard", "get_index", "slice"}:
+            if op not in {"const", "copy", "binary", "unary", "logical_not", "phi", "value_phi", "discard", "make_list", "get_index", "set_index", "slice"}:
                 raise _unsupported(function, block.id, f"instruction {op}")
             if op == "const":
                 if len(instruction.args) != 2:
@@ -110,9 +110,13 @@ def _validate_function(function: MIRFunction) -> None:
             elif op == "discard":
                 if len(instruction.args) != 1:
                     raise _unsupported(function, block.id, "malformed discard operands")
-            elif op == "get_index":
-                if len(instruction.args) != 2:
-                    raise _unsupported(function, block.id, "malformed get-index operands")
+            elif op == "make_list":
+                if not isinstance(instruction.args, tuple):
+                    raise _unsupported(function, block.id, "malformed make-list operands")
+            elif op in {"get_index", "set_index"}:
+                expected = 2 if op == "get_index" else 3
+                if len(instruction.args) != expected:
+                    raise _unsupported(function, block.id, f"malformed {op.replace('_', '-')} operands")
             elif op == "slice":
                 if len(instruction.args) != 3:
                     raise _unsupported(function, block.id, "malformed slice operands")
@@ -292,10 +296,26 @@ def _generate_function(
             elif op == "discard":
                 operand = _value_ref(a[0], function, block.id, value_map)
                 lines.append(f"    (void){operand};")
+            elif op == "make_list":
+                items = [_value_ref(value, function, block.id, value_map) for value in a]
+                if items:
+                    item_array = f"_mir_list_items_{bidx}_{inst_index}"
+                    lines.append(f"    DisValue {item_array}[{len(items)}] = {{ {', '.join(items)} }};")
+                    item_pointer = item_array
+                else:
+                    item_pointer = "NULL"
+                lines.append(f"    {result} = dis_mir_list_new(gc, {item_pointer}, {len(items)}u, status);")
+                lines.append("    if (*status) goto _dis_mir_cleanup;")
             elif op == "get_index":
                 obj = _value_ref(a[0], function, block.id, value_map)
                 index = _value_ref(a[1], function, block.id, value_map)
-                lines.append(f"    {result} = dis_mir_string_index(gc, {obj}, {index}, status);")
+                lines.append(f"    {result} = dis_mir_get_index(gc, {obj}, {index}, status);")
+                lines.append("    if (*status) goto _dis_mir_cleanup;")
+            elif op == "set_index":
+                obj = _value_ref(a[0], function, block.id, value_map)
+                index = _value_ref(a[1], function, block.id, value_map)
+                value = _value_ref(a[2], function, block.id, value_map)
+                lines.append(f"    dis_mir_list_set_index(gc, {obj}, {index}, {value}, status);")
                 lines.append("    if (*status) goto _dis_mir_cleanup;")
             elif op == "slice":
                 obj = _value_ref(a[0], function, block.id, value_map)
@@ -384,6 +404,90 @@ static inline DisValue dis_mir_string(DisGC *gc, const char *bytes, size_t lengt
 static inline int dis_mir_string_view(DisGC *gc, DisValue value, DisStringView *view) {
     if (!gc || dis_value_tag(value) != DIS_VALUE_OBJECT) return 0;
     return dis_string_view(gc, dis_value_as_object(value), view);
+}
+
+static inline DisValue dis_mir_string_index(DisGC *gc, DisValue text,
+                                             DisValue index_value, int *status);
+
+static inline DisValue dis_mir_list_new(DisGC *gc, const DisValue *items,
+                                         size_t count, int *status) {
+    if (!gc) {
+        if (status) *status = DIS_MIR_STATUS_MANAGED_ALLOCATION;
+        return dis_value_null();
+    }
+    if (count && !items) {
+        if (status) *status = 22;
+        return dis_value_null();
+    }
+    DisObject *list = dis_list_new(gc, count);
+    if (!list) {
+        if (status) *status = DIS_MIR_STATUS_MANAGED_ALLOCATION;
+        return dis_value_null();
+    }
+    for (size_t i = 0u; i < count; ++i) {
+        if (!dis_list_append(gc, list, items[i])) {
+            if (status) *status = DIS_MIR_STATUS_MANAGED_ALLOCATION;
+            return dis_value_null();
+        }
+    }
+    return dis_value_object(list);
+}
+
+static inline int dis_mir_list_index(DisGC *gc, DisValue list_value,
+                                     DisValue index_value, size_t *out_index,
+                                     DisObject **out_list, int *status) {
+    if (!gc || dis_value_tag(list_value) != DIS_VALUE_OBJECT ||
+        dis_object_type(dis_value_as_object(list_value)) != DIS_OBJ_LIST) {
+        if (status) *status = 22;
+        return 0;
+    }
+    if (dis_value_tag(index_value) != DIS_VALUE_INT) {
+        if (status) *status = 22;
+        return 0;
+    }
+    int ok = 0;
+    int64_t index = dis_value_as_int(index_value, &ok);
+    size_t length = 0u;
+    DisObject *list = dis_value_as_object(list_value);
+    if (!ok || !dis_list_length(gc, list, &length) || length > (size_t)INT64_MAX) {
+        if (status) *status = 22;
+        return 0;
+    }
+    if (index < 0) index += (int64_t)length;
+    if (index < 0 || (uint64_t)index >= (uint64_t)length) {
+        if (status) *status = 33;
+        return 0;
+    }
+    *out_index = (size_t)index;
+    if (out_list) *out_list = list;
+    return 1;
+}
+
+static inline DisValue dis_mir_get_index(DisGC *gc, DisValue object,
+                                          DisValue index, int *status) {
+    if (dis_value_tag(object) == DIS_VALUE_OBJECT &&
+        dis_object_type(dis_value_as_object(object)) == DIS_OBJ_STRING)
+        return dis_mir_string_index(gc, object, index, status);
+    size_t position = 0u;
+    DisObject *list = NULL;
+    DisValue result = dis_value_null();
+    if (!dis_mir_list_index(gc, object, index, &position, &list, status)) return result;
+    if (!dis_list_get(gc, list, position, &result)) {
+        if (status) *status = 22;
+        return dis_value_null();
+    }
+    return result;
+}
+
+static inline void dis_mir_list_set_index(DisGC *gc, DisValue object,
+                                           DisValue index, DisValue value,
+                                           int *status) {
+    size_t position = 0u;
+    DisObject *list = NULL;
+    if (!dis_mir_list_index(gc, object, index, &position, &list, status)) return;
+    if (!dis_list_set(gc, list, position, value)) {
+        if (status) *status = 22;
+    }
 }
 
 static inline DisValue dis_mir_string_concat(DisGC *gc, DisValue left,
@@ -750,8 +854,8 @@ static inline DisValue dis_mir_binary(DisGC *gc, int op, DisValue a, DisValue b,
 def generate_mir_c(module: MIRModule, *, filename: str = "<mir>") -> str:
     """Generate C for supported capture-free SSA functions (not module entry).
 
-    Scalar operations, managed UTF-8 string operations (including code-point
-    indexing and slicing), and managed UTF-8 string constants are supported.
+    Scalar operations, managed UTF-8 strings, managed List construction and
+    indexed reads/writes are supported in this experimental native slice.
     The generated translation unit requires the CRT include path, `disarray_abi.c`,
     `disarray_objects.c`, and the platform math library.
     """
