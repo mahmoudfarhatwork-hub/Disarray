@@ -1,4 +1,4 @@
-# Disarray 4.0.0a5.post12 — Validation Report
+# Disarray 4.0.0a5.post13 — Validation Report
 
 Date: 2026-11-10
 
@@ -26,3 +26,10 @@ This release only extends the experimental non-entry, capture-free native MIR-to
 - Installed wheel in a fresh Python virtual environment; package metadata and `disarray version` reported `4.0.0a5.post12`.
 - `pip check`: no broken requirements.
 - Packaged CLI ran `examples/fibonacci.dis` and printed Fibonacci values through F(14) as expected.
+## post13 — Native MIR managed List slice
+
+- Added managed List construction, indexed reads and indexed writes to the experimental MIR-to-C backend.
+- Added negative-index, invalid-index-type and out-of-range checks.
+- Added a native C11 Auto-GC stress harness verifying that a managed string element remains live while a List is constructed and accessed.
+- Targeted tests: 42 passed. Full extracted workspace: 229 passed in one run.
+- This does not complete List builtins/iterators, Map, module entry, or MIR VM/JS parity.

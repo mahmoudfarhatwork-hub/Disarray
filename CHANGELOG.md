@@ -1,3 +1,20 @@
+## [4.0.0a5.post13] — 2026-12-06
+
+### Added — experimental native MIR managed List slice
+- Add MIR-to-C lowering for managed List construction (make_list), indexed reads (get_index), and indexed writes (set_index).
+- Normalize negative list indexes, reject bool/non-integer indexes, and report out-of-range access with a distinct runtime status.
+- Keep source values live through list allocation using the existing Root Map spill protocol.
+- Add a C11 native regression harness with allocation-triggered GC stress for managed list elements.
+
+### Validation
+- Full extracted workspace: 229 pytest tests passed in one run.
+- Targeted MIR C backend, managed strings, Root Maps and MIR runtime group: 42 passed.
+- Native harness compiled with -std=c11 -Wall -Wextra -Werror -pedantic.
+
+### Scope boundary
+- List builtins, iterators, Map operations, slicing, VM/JS MIR migration, module entry and full backend parity remain incomplete.
+- This is an experimental alpha slice, not a production-ready native backend.
+
 # سجل التغييرات — Disarray
 
 ## [4.0.0a5.post12] — 2026-11-10

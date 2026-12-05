@@ -1,4 +1,4 @@
-# Disarray 4.0.0a5.post12 — native MIR Unicode string indexing and slicing
+# Disarray 4.0.0a5.post13 — native MIR managed List construction and indexing
 
 **لغة برمجة عامة قيد التطوير: HIR v3، نظام أنواع أولي، MIR v1 مرجعي قابل للتنفيذ، وأساس تجريبي Runtime ABI/Tracing Heap؛ الـ VM/C/JS ما زالت تستخدم جسر توافق AST والـCRT القديم لم يُنقل بعد إلى GC الجديد.**
 
@@ -13,6 +13,12 @@
 Disarray لغة imperative ديناميكية ذات فحوص وقت التشغيل للعمليات (syntax إنجليزي + رسائل عربية)، بتترجم لـ **bytecode** أو **C أصلي** أو **JavaScript**، والبرنامج المُترجم يقدر يتخزّن كـ **نص حروف** (إنجليزي = فتح، عربي = قفل).
 
 ---
+
+## ما الجديد في v4 Alpha 5.post13
+
+- إضافة إنشاء القوائم المُدارة والقراءة والكتابة بالفهرس في شريحة Native MIR-to-C التجريبية.
+- دعم الفهارس السالبة، ورفض bool كفهرس، وحماية عناصر القائمة الحية عبر Root Maps أثناء تخصيص القائمة.
+- لا يشمل ذلك حتى الآن append/insert/pop أو Map أو iterators أو parity كاملة بين backends.
 
 ## ما الجديد في v4 Alpha 5.post12
 

@@ -4,7 +4,7 @@
     run_source('print("Hello")')
 """
 
-__version__ = "4.0.0a5.post12"
+__version__ = "4.0.0a5.post13"
 
 from .errors import (DisarrayError, IndexErr, IOErr, KeyErr, NameErr,
                      RuntimeErr, SyntaxErr, TypeErr, ValueErr)
