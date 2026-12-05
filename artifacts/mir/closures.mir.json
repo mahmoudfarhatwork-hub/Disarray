@@ -1,0 +1,1000 @@
+{
+  "mir_version": 1,
+  "source_ir_version": 3,
+  "module": "closures",
+  "filename": "examples/closures.dis",
+  "symbols": [
+    {
+      "id": "sym:35e7c492fb4634c3b619",
+      "name": "abs",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:f0b0e1db50596a149bb2",
+      "name": "append",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:c4b58aa68f29991348db",
+      "name": "assert",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:a3b1b65adffcd120c69b",
+      "name": "bool",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:8a2bceb44e25f59f165c",
+      "name": "ceil",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:f5c5c051e1ec07e1629d",
+      "name": "chr",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:665e89ee40487a149abc",
+      "name": "clock",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:416c71a3790a7aa86c94",
+      "name": "contains",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:de771210bed4a556c610",
+      "name": "csv_parse",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:aea171a2a6f5e5eb04e2",
+      "name": "csv_stringify",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:54a31116945e436fac56",
+      "name": "dict",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:eeaec4169fbec2eccbd3",
+      "name": "ends",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:ef2e5d542e39f55ba59c",
+      "name": "exec_py",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:adb4d0ccdbfac11ccef7",
+      "name": "file_append",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:e41042a0f28d0e314bab",
+      "name": "file_copy",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:ceec789bf9647e46be93",
+      "name": "file_exists",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:8f2f9c1749d09e31e070",
+      "name": "file_list",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:a6b6d87a54116b2c4777",
+      "name": "file_read",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:c3f8e46c4d189953d26b",
+      "name": "file_remove",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:d71084c9cb842f94e216",
+      "name": "file_write",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:8d5ba42af13497b2d001",
+      "name": "filter",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:a760f3c2a76b4ba46d79",
+      "name": "find",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:b26ecf186281a3ba9ea7",
+      "name": "float",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:7a57c914226c56cd563f",
+      "name": "floor",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:8fad68e052d2779fbac9",
+      "name": "format_time",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:cfb2de695fd148baa8d5",
+      "name": "get",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:642d9d56958b368283d5",
+      "name": "getenv",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:35500d21fe1e47e26f94",
+      "name": "has",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:65a48ec7f0152b3fa6f4",
+      "name": "http_get",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:fa0e7ff433ae4346af9a",
+      "name": "http_post",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:c4134d0f8fffa6be2992",
+      "name": "input",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:a1d31482a98287e67a4b",
+      "name": "insert",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:6cf4d273a76403935614",
+      "name": "int",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:bad6bd57a5039786e131",
+      "name": "items",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:a496a16e78b98a2449cb",
+      "name": "join",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:b775d1cbcbc97eb4a2a6",
+      "name": "json_parse",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:195d809a6cf940853de0",
+      "name": "json_stringify",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:27def59489dd4ef52ae9",
+      "name": "keys",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:3b64261db14fb8e486f7",
+      "name": "len",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:e2a90758d5c844e83929",
+      "name": "list",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:2923cb5eb7e154d0a388",
+      "name": "lower",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:5a1c201c9f57334de20d",
+      "name": "map",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:6b490cfde0e252e60b97",
+      "name": "max",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:e9d1ab893f59e7f57513",
+      "name": "min",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:f402fc0e019c87e3dfa3",
+      "name": "mkdir",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:e767bb1d8be715eb0f67",
+      "name": "now",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:c93dc3b72648a98e980c",
+      "name": "ord",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:3d7f93f17ca20946e948",
+      "name": "path_abs",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:85f34236427319c8f9cf",
+      "name": "path_basename",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:6c394e54ad9e33b40fbd",
+      "name": "path_dirname",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:c522b21c37e78d76f90b",
+      "name": "path_exists",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:bd1f7b243e5a048dabe9",
+      "name": "path_is_dir",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:a9fa021d01048eacbce9",
+      "name": "path_is_file",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:f4c6036d16a671ba0474",
+      "name": "path_join",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:2a22e3d95daf918c0412",
+      "name": "pi",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:2cefb2b59eb320c13473",
+      "name": "pop",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:c67e31ae41a891fcce91",
+      "name": "pow",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:be3ffd246c383e8a34c5",
+      "name": "print",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:6fe07afd658899b185b7",
+      "name": "range",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:00c85404b4898c80a7ed",
+      "name": "reduce",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:c2bf11e6517bc6af7f4d",
+      "name": "remove",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:3b77e2b2d630fd8278ab",
+      "name": "repeat",
+      "kind": "builtin",
+      "scope_id": "scope:root",
+      "declaration_path": [],
+      "location": {
+        "file": "<builtin>",
+        "line": 0,
+        "column": 0,
+        "end_line": 0,
+        "end_column": 0,
+        "start_offset": 0,
+        "end_offset": 0
+      }
+    },
+    {
+      "id": "sym:a0d156cf6222760dc6ae",

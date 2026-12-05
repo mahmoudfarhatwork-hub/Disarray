@@ -1,0 +1,621 @@
+{
+  "schema": "disarray-rootmaps-v1",
+  "module": "typed_generic",
+  "mir_version": 1,
+  "value_size": 16,
+  "value_alignment": 8,
+  "root_map_semantics": "live managed-capable SSA values at each conservative safepoint",
+  "backend_contract": "to_c emits stable DisValue frames and one spill helper per safepoint. Each helper copies its DisValue arguments into the assigned slots BEFORE publishing the corresponding root map. Native lowering must pass the exact SSA values in the documented slot order. Every return/trap/unwind exit must call the generated pop helper; intra-function catch edges keep the frame. This emits spill glue, not a complete MIR-to-native instruction backend.",
+  "functions": [
+    {
+      "function": "<main>",
+      "entry": "b0",
+      "frame_size": 208,
+      "slot_count": 13,
+      "slots": [
+        {
+          "index": 0,
+          "value": "%v0",
+          "offset": 0,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 1,
+          "value": "%s0",
+          "offset": 16,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 2,
+          "value": "%v1",
+          "offset": 32,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 3,
+          "value": "%v2",
+          "offset": 48,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 4,
+          "value": "%v3",
+          "offset": 64,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 5,
+          "value": "%v4",
+          "offset": 80,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 6,
+          "value": "%s1",
+          "offset": 96,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 7,
+          "value": "%v7",
+          "offset": 112,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 8,
+          "value": "%s2",
+          "offset": 128,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 9,
+          "value": "%v10",
+          "offset": 144,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 10,
+          "value": "%v16",
+          "offset": 160,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 11,
+          "value": "%v19",
+          "offset": 176,
+          "kind": "ssa",
+          "source_type": null
+        },
+        {
+          "index": 12,
+          "value": "%v22",
+          "offset": 192,
+          "kind": "ssa",
+          "source_type": null
+        }
+      ],
+      "safepoint_count": 16,
+      "safepoints": [
+        {
+          "id": "_main__b0_instruction_0",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 1,
+          "operation": "copy",
+          "live_values": [
+            "%v0"
+          ],
+          "root_slots": [
+            0
+          ],
+          "slot_offsets": [
+            0
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 2,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 2,
+            "start_offset": 76,
+            "end_offset": 132
+          }
+        },
+        {
+          "id": "_main__b0_instruction_1",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 5,
+          "operation": "make_list",
+          "live_values": [
+            "%s0",
+            "%v1",
+            "%v2",
+            "%v3"
+          ],
+          "root_slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "slot_offsets": [
+            16,
+            32,
+            48,
+            64
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 6,
+            "column": 24,
+            "end_line": 6,
+            "end_column": 52,
+            "start_offset": 157,
+            "end_offset": 185
+          }
+        },
+        {
+          "id": "_main__b0_instruction_2",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 6,
+          "operation": "copy",
+          "live_values": [
+            "%s0",
+            "%v4"
+          ],
+          "root_slots": [
+            1,
+            5
+          ],
+          "slot_offsets": [
+            16,
+            80
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 6,
+            "column": 1,
+            "end_line": 6,
+            "end_column": 52,
+            "start_offset": 134,
+            "end_offset": 185
+          }
+        },
+        {
+          "id": "_main__b0_instruction_3",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 7,
+          "operation": "call",
+          "live_values": [
+            "%s0",
+            "%s1"
+          ],
+          "root_slots": [
+            1,
+            6
+          ],
+          "slot_offsets": [
+            16,
+            96
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 7,
+            "column": 19,
+            "end_line": 7,
+            "end_column": 31,
+            "start_offset": 204,
+            "end_offset": 216
+          }
+        },
+        {
+          "id": "_main__b0_instruction_4",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 8,
+          "operation": "copy",
+          "live_values": [
+            "%v7"
+          ],
+          "root_slots": [
+            7
+          ],
+          "slot_offsets": [
+            112
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 7,
+            "column": 1,
+            "end_line": 7,
+            "end_column": 31,
+            "start_offset": 186,
+            "end_offset": 216
+          }
+        },
+        {
+          "id": "_main__b0_instruction_5",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 9,
+          "operation": "call",
+          "live_values": [
+            "%s2"
+          ],
+          "root_slots": [
+            8
+          ],
+          "slot_offsets": [
+            128
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 8,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 14,
+            "start_offset": 217,
+            "end_offset": 230
+          }
+        },
+        {
+          "id": "_main__b0_instruction_6",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 10,
+          "operation": "discard",
+          "live_values": [
+            "%v10"
+          ],
+          "root_slots": [
+            9
+          ],
+          "slot_offsets": [
+            144
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 8,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 14,
+            "start_offset": 217,
+            "end_offset": 230
+          }
+        },
+        {
+          "id": "_main__b0_instruction_7",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 12,
+          "operation": "copy",
+          "live_values": [],
+          "root_slots": [],
+          "slot_offsets": [],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 10,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 21,
+            "start_offset": 232,
+            "end_offset": 252
+          }
+        },
+        {
+          "id": "_main__b0_instruction_8",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 14,
+          "operation": "copy",
+          "live_values": [],
+          "root_slots": [],
+          "slot_offsets": [],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 11,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 31,
+            "start_offset": 253,
+            "end_offset": 283
+          }
+        },
+        {
+          "id": "_main__b0_instruction_9",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 16,
+          "operation": "copy",
+          "live_values": [],
+          "root_slots": [],
+          "slot_offsets": [],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 12,
+            "column": 1,
+            "end_line": 12,
+            "end_column": 28,
+            "start_offset": 284,
+            "end_offset": 311
+          }
+        },
+        {
+          "id": "_main__b0_instruction_10",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 17,
+          "operation": "call",
+          "live_values": [],
+          "root_slots": [],
+          "slot_offsets": [],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 13,
+            "column": 1,
+            "end_line": 13,
+            "end_column": 15,
+            "start_offset": 312,
+            "end_offset": 326
+          }
+        },
+        {
+          "id": "_main__b0_instruction_11",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 18,
+          "operation": "discard",
+          "live_values": [
+            "%v16"
+          ],
+          "root_slots": [
+            10
+          ],
+          "slot_offsets": [
+            160
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 13,
+            "column": 1,
+            "end_line": 13,
+            "end_column": 15,
+            "start_offset": 312,
+            "end_offset": 326
+          }
+        },
+        {
+          "id": "_main__b0_instruction_12",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 19,
+          "operation": "call",
+          "live_values": [],
+          "root_slots": [],
+          "slot_offsets": [],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 14,
+            "column": 1,
+            "end_line": 14,
+            "end_column": 21,
+            "start_offset": 327,
+            "end_offset": 347
+          }
+        },
+        {
+          "id": "_main__b0_instruction_13",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 20,
+          "operation": "discard",
+          "live_values": [
+            "%v19"
+          ],
+          "root_slots": [
+            11
+          ],
+          "slot_offsets": [
+            176
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 14,
+            "column": 1,
+            "end_line": 14,
+            "end_column": 21,
+            "start_offset": 327,
+            "end_offset": 347
+          }
+        },
+        {
+          "id": "_main__b0_instruction_14",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 21,
+          "operation": "call",
+          "live_values": [],
+          "root_slots": [],
+          "slot_offsets": [],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 15,
+            "column": 1,
+            "end_line": 15,
+            "end_column": 14,
+            "start_offset": 348,
+            "end_offset": 361
+          }
+        },
+        {
+          "id": "_main__b0_instruction_15",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 22,
+          "operation": "discard",
+          "live_values": [
+            "%v22"
+          ],
+          "root_slots": [
+            12
+          ],
+          "slot_offsets": [
+            192
+          ],
+          "frame_size": 208,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 15,
+            "column": 1,
+            "end_line": 15,
+            "end_column": 14,
+            "start_offset": 348,
+            "end_offset": 361
+          }
+        }
+      ],
+      "exit_cleanups": [
+        {
+          "block": "b0",
+          "kind": "normal_return",
+          "terminator": "return",
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 15,
+            "column": 1,
+            "end_line": 15,
+            "end_column": 14,
+            "start_offset": 348,
+            "end_offset": 361
+          },
+          "required_action": "pop the current DisRootFrame before leaving this native activation"
+        }
+      ],
+      "internal_exception_edges": [],
+      "live_in": {
+        "b0": [
+          "%global:print"
+        ]
+      },
+      "live_out": {
+        "b0": []
+      }
+    },
+    {
+      "function": "first",
+      "entry": "b0",
+      "frame_size": 16,
+      "slot_count": 1,
+      "slots": [
+        {
+          "index": 0,
+          "value": "%arg:items",
+          "offset": 0,
+          "kind": "argument",
+          "source_type": "list[T]"
+        }
+      ],
+      "safepoint_count": 1,
+      "safepoints": [
+        {
+          "id": "first_b0_instruction_0",
+          "block": "b0",
+          "position": "instruction",
+          "instruction_index": 1,
+          "operation": "get_index",
+          "live_values": [
+            "%arg:items"
+          ],
+          "root_slots": [
+            0
+          ],
+          "slot_offsets": [
+            0
+          ],
+          "frame_size": 16,
+          "exceptional_successor": null,
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 3,
+            "column": 12,
+            "end_line": 3,
+            "end_column": 20,
+            "start_offset": 122,
+            "end_offset": 130
+          }
+        }
+      ],
+      "exit_cleanups": [
+        {
+          "block": "b0",
+          "kind": "normal_return",
+          "terminator": "return",
+          "source_location": {
+            "file": "examples/typed_generic.dis",
+            "line": 3,
+            "column": 5,
+            "end_line": 3,
+            "end_column": 20,
+            "start_offset": 115,
+            "end_offset": 130
+          },
+          "required_action": "pop the current DisRootFrame before leaving this native activation"
+        }
+      ],
+      "internal_exception_edges": [],
+      "live_in": {
+        "b0": [
+          "%arg:items"
+        ]
+      },
+      "live_out": {
+        "b0": []
+      }
+    }
+  ]
+}
