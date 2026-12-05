@@ -1,18 +1,18 @@
 <PARSED TEXT FOR SHEET: 1 / 1 TABS
 TAB NAME: TASKS.csv>
 index,Task ID,Phase,Task,Priority,Depends On,Owner,What assistant can do,What is needed,Definition of Done,Status,Service / Environment
-0,DIS-001,P0,تثبيت مستودع المصدر والفرع المعتمد,P0,لا يوجد,أنت + أنا,أستطيع فحص المستودع بعد ربط GitHub,رابط المستودع الصحيح + الفرع الأساسي + تأكيد أنه المشروع الرسمي,Source of truth محدد كتابيًا ولا يوجد التباس بين نسخ ZIP,مطلوب منك,GitHub
+0,DIS-001,P0,تثبيت مستودع المصدر والفرع المعتمد,P0,لا يوجد,أنت + أنا,أستطيع فحص المستودع بعد ربط GitHub,رابط المستودع الصحيح + الفرع الأساسي + تأكيد أنه المشروع الرسمي,Source of truth محدد كتابيًا ولا يوجد التباس بين نسخ ZIP,مكتمل,GitHub
 1,DIS-002,P0,إعادة إنتاج اختبارات post12,P0,لا يوجد,أنا,نعم؛ أُعيد تشغيلها هنا بالفعل,اختبارات منفصلة موثقة,225 اختبارًا + 3 Native tests ناجحة في تشغيلين منفصلين,متحقق في هذه الجلسة,لا يلزم
 2,DIS-003,P0,مراجعة SHA256 وتحديد نسخة المصدر النهائية,P0,DIS-001,أنا + أنت,أستطيع المقارنة وإظهار الاختلافات,حسمك عند وجود ملفات متعارضة بين حزم الإصدارات,قائمة hashes نهائية متطابقة أو اختلافات مفسرة ومعتمدة,مفتوح,ملفات المصدر
 3,DIS-004,P0,إضافة GitHub Actions لاختبارات Python وNative,P1,DIS-001,أنا أكتب؛ GitHub Actions يشغّل,نعم؛ جهزت مثال workflow أوليًا,ربط GitHub ورفع ملف workflow للمستودع,CI أخضر على Python 3.9 و3.11 و3.13 أو مصفوفة معتمدة,مسودة جاهزة للمراجعة,GitHub + Actions
 4,DIS-005,P0,إعداد branch protection واشتراط CI قبل الدمج,P1,"DIS-001, DIS-004",أنت,أشرح الإعدادات وأراجعها,تنفيذ إعدادات المستودع من حسابك أو إذن GitHub مناسب,لا دمج للفرع الرئيسي دون مراجعة ونجاح الفحوص,مطلوب منك,GitHub
 5,DIS-006,P0,إضافة قوالب Issue وPull Request,P2,DIS-001,أنا,نعم؛ أكتب القوالب,مستودع GitHub لرفع الملفات,كل تغيير يذكر الدافع والاختبارات ومعيار القبول,مفتوح,GitHub
-6,DIS-101,P1,استخراج مواصفة List الحالية من Reference Interpreter وV3,P0,DIS-002,أنا,نعم؛ أراجع parser وMIR runtime والـVM,لا شيء في البداية,جدول موثق للإنشاء والفهرسة والتعديل والتقطيع والإضافة والحذف والطول والتكرار,التالي,ملفات المصدر
-7,DIS-102,P1,تحديد List runtime layout وRoot Map contract,P0,DIS-101,أنا + أنت عند القرارات الدلالية,أستطيع إعداد التصميم والتحليل,اعتمادك لأي قرار يغير semantics الحالية,مخطط layout وحقول tracing وsafepoints وcleanup موثق,مفتوح,ملفات المصدر
-8,DIS-103,P1,تنفيذ Managed List allocation في MIR-to-C,P0,DIS-102,أنا,نعم؛ أعدل source وأكتب C harness,نسخة مصدر حديثة أو GitHub بعد الربط,allocation يعمل مع spill ثم نشر Root Map قبل GC trigger,مفتوح,ملفات المصدر + GCC/Clang
-9,DIS-104,P1,تنفيذ List get/set/index/slice,P0,DIS-103,أنا,نعم,تثبيت دلالات الحدود والسلوك من DIS-101,اختبارات الحدود والسالب والخارج عن النطاق وتكافؤ المرجع,مفتوح,ملفات المصدر
+6,DIS-101,P1,استخراج مواصفة List الحالية من Reference Interpreter وV3,P0,DIS-002,أنا,نعم؛ أراجع parser وMIR runtime والـVM,لا شيء في البداية,جدول موثق للإنشاء والفهرسة والتعديل والتقطيع والإضافة والحذف والطول والتكرار,مكتمل,ملفات المصدر
+7,DIS-102,P1,تحديد List runtime layout وRoot Map contract,P0,DIS-101,أنا + أنت عند القرارات الدلالية,أستطيع إعداد التصميم والتحليل,اعتمادك لأي قرار يغير semantics الحالية,مخطط layout وحقول tracing وsafepoints وcleanup موثق,مكتمل,ملفات المصدر
+8,DIS-103,P1,تنفيذ Managed List allocation في MIR-to-C,P0,DIS-102,أنا,نعم؛ أعدل source وأكتب C harness,نسخة مصدر حديثة أو GitHub بعد الربط,allocation يعمل مع spill ثم نشر Root Map قبل GC trigger,مكتمل,ملفات المصدر + GCC/Clang
+9,DIS-104,P1,تنفيذ List get/set/index/slice,P0,DIS-103,أنا,نعم,تثبيت دلالات الحدود والسلوك من DIS-101,اختبارات الحدود والسالب والخارج عن النطاق وتكافؤ المرجع,جزئي — get/set/index فقط؛ slice لاحقًا,ملفات المصدر
 10,DIS-105,P1,تنفيذ List append/pop/len/iteration,P1,"DIS-103, DIS-104",أنا,نعم,تحديد الـoperations المدعومة حاليًا وعدم إضافة semantics مفترضة,العمليات تتطابق مع Reference Interpreter,مفتوح,ملفات المصدر
-11,DIS-106,P1,GC stress وASan/UBSan لقوائم Native,P0,"DIS-103, DIS-104, DIS-105",أنا + CI,أستطيع إعداد وتشغيل الفحوص المتاحة,تأكيد النتائج على runners محلية/CI إضافية,كل safepoints تمر باختبارات جمع ذاكرة دون use-after-free أو leak غير متوقع,مفتوح,GCC/Clang + GitHub Actions
+11,DIS-106,P1,GC stress وASan/UBSan لقوائم Native,P0,"DIS-103, DIS-104, DIS-105",أنا + CI,أستطيع إعداد وتشغيل الفحوص المتاحة,تأكيد النتائج على runners محلية/CI إضافية,كل safepoints تمر باختبارات جمع ذاكرة دون use-after-free أو leak غير متوقع,جزئي — C11 GC stress؛ ASan/UBSan لاحقًا,GCC/Clang + GitHub Actions
 12,DIS-107,P1,إغلاق List parity gate,P0,DIS-106,أنا,نعم,قبولك للدلالات العامة عند اختلافها عن المتوقع,نفس النتائج والأخطاء في MIR reference وNative للمجموعة المعتمدة,مفتوح,ملفات المصدر
 13,DIS-201,P2,توثيق Map semantics: keys/hash/equality/iteration,P0,DIS-107,أنا + أنت عند قرار لغة,نعم؛ أحلل السلوك الحالي,تأكيدك لأي تغيير في دلالات المفاتيح,مواصفة محددة للأنواع المسموحة وسلوك المفاتيح والترتيب,مفتوح,ملفات المصدر
 14,DIS-202,P2,تحديد Managed Map layout وtracing,P0,DIS-201,أنا,نعم,لا شيء إلا مراجعة التصميم,كل key/value managed reference تظهر في tracing contract,مفتوح,ملفات المصدر
