@@ -7,7 +7,7 @@ name = "disarray-lang"
 version = "4.0.0a5.post13"
 description = "Disarray 4 alpha — لغة برمجة عامة متعددة backends مع HIR موحّد"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Disarray Project" }]
 keywords = ["language", "compiler", "bytecode", "wasm", "programming-language"]
