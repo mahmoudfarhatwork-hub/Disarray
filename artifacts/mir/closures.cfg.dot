@@ -1,0 +1,47 @@
+// function: <main>
+digraph disarray_cfg {
+  rankdir="TB";
+  "b0" [shape=box,label="b0 [entry]\n%v0 = function_ref\n%s0 = copy\n%v2 = const\n%v3 = call\n%s1 = copy\n%v5 = const\n%v6 = call\n%s2 = copy\n%v9 = const\n%v10 = call\n%v11 = call\ndiscard\n%v14 = const\n%v15 = call\n%v16 = call\ndiscard\n%v17 = function_ref\n%s3 = copy\n%v18 = function_ref\n%s4 = copy\n%v19 = const\n%v20 = const\n%v21 = const\n%v22 = const\n%v23 = const\n%v24 = make_list\n%s5 = copy\n%v26 = const\n%v30 = call\n%v31 = call\ndiscard\n%v33 = const\n%v37 = call\n%v38 = call\ndiscard\n%v39 = function_ref\n%s6 = copy\n%v41 = const\n%v45 = call\n%v46 = call\ndiscard\n%v47 = function_ref\n%s7 = copy\n%v49 = const\n%v53 = const\n%v54 = call\n%v55 = call\ndiscard\nreturn"];
+}
+
+
+// function: make_adder::add
+digraph disarray_cfg {
+  rankdir="TB";
+  "b0" [shape=box,label="b0 [entry]\n%v2 = binary\nreturn"];
+}
+
+
+// function: make_adder
+digraph disarray_cfg {
+  rankdir="TB";
+  "b0" [shape=box,label="b0 [entry]\n%v1 = make_closure\n%s0 = copy\nreturn"];
+}
+
+
+// function: square
+digraph disarray_cfg {
+  rankdir="TB";
+  "b0" [shape=box,label="b0 [entry]\n%v2 = binary\nreturn"];
+}
+
+
+// function: cube
+digraph disarray_cfg {
+  rankdir="TB";
+  "b0" [shape=box,label="b0 [entry]\n%v2 = binary\n%v4 = binary\nreturn"];
+}
+
+
+// function: is_even
+digraph disarray_cfg {
+  rankdir="TB";
+  "b0" [shape=box,label="b0 [entry]\n%v1 = const\n%v2 = binary\n%v3 = const\n%v4 = binary\nreturn"];
+}
+
+
+// function: add
+digraph disarray_cfg {
+  rankdir="TB";
+  "b0" [shape=box,label="b0 [entry]\n%v2 = binary\nreturn"];
+}

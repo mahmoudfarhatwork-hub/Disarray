@@ -1,0 +1,52 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: TASKS.csv>
+index,Task ID,Phase,Task,Priority,Depends On,Owner,What assistant can do,What is needed,Definition of Done,Status,Service / Environment
+0,DIS-001,P0,تثبيت مستودع المصدر والفرع المعتمد,P0,لا يوجد,أنت + أنا,أستطيع فحص المستودع بعد ربط GitHub,رابط المستودع الصحيح + الفرع الأساسي + تأكيد أنه المشروع الرسمي,Source of truth محدد كتابيًا ولا يوجد التباس بين نسخ ZIP,مكتمل,GitHub
+1,DIS-002,P0,إعادة إنتاج اختبارات post12,P0,لا يوجد,أنا,نعم؛ أُعيد تشغيلها هنا بالفعل,اختبارات منفصلة موثقة,225 اختبارًا + 3 Native tests ناجحة في تشغيلين منفصلين,متحقق في هذه الجلسة,لا يلزم
+2,DIS-003,P0,مراجعة SHA256 وتحديد نسخة المصدر النهائية,P0,DIS-001,أنا + أنت,أستطيع المقارنة وإظهار الاختلافات,حسمك عند وجود ملفات متعارضة بين حزم الإصدارات,قائمة hashes نهائية متطابقة أو اختلافات مفسرة ومعتمدة,مفتوح,ملفات المصدر
+3,DIS-004,P0,إضافة GitHub Actions لاختبارات Python وNative,P1,DIS-001,أنا أكتب؛ GitHub Actions يشغّل,نعم؛ جهزت مثال workflow أوليًا,ربط GitHub ورفع ملف workflow للمستودع,CI أخضر على Python 3.9 و3.11 و3.13 أو مصفوفة معتمدة,مسودة جاهزة للمراجعة,GitHub + Actions
+4,DIS-005,P0,إعداد branch protection واشتراط CI قبل الدمج,P1,"DIS-001, DIS-004",أنت,أشرح الإعدادات وأراجعها,تنفيذ إعدادات المستودع من حسابك أو إذن GitHub مناسب,لا دمج للفرع الرئيسي دون مراجعة ونجاح الفحوص,مطلوب منك,GitHub
+5,DIS-006,P0,إضافة قوالب Issue وPull Request,P2,DIS-001,أنا,نعم؛ أكتب القوالب,مستودع GitHub لرفع الملفات,كل تغيير يذكر الدافع والاختبارات ومعيار القبول,مكتمل,GitHub
+6,DIS-101,P1,استخراج مواصفة List الحالية من Reference Interpreter وV3,P0,DIS-002,أنا,نعم؛ أراجع parser وMIR runtime والـVM,لا شيء في البداية,جدول موثق للإنشاء والفهرسة والتعديل والتقطيع والإضافة والحذف والطول والتكرار,مكتمل,ملفات المصدر
+7,DIS-102,P1,تحديد List runtime layout وRoot Map contract,P0,DIS-101,أنا + أنت عند القرارات الدلالية,أستطيع إعداد التصميم والتحليل,اعتمادك لأي قرار يغير semantics الحالية,مخطط layout وحقول tracing وsafepoints وcleanup موثق,مكتمل,ملفات المصدر
+8,DIS-103,P1,تنفيذ Managed List allocation في MIR-to-C,P0,DIS-102,أنا,نعم؛ أعدل source وأكتب C harness,نسخة مصدر حديثة أو GitHub بعد الربط,allocation يعمل مع spill ثم نشر Root Map قبل GC trigger,مكتمل,ملفات المصدر + GCC/Clang
+9,DIS-104,P1,تنفيذ List get/set/index/slice,P0,DIS-103,أنا,نعم,تثبيت دلالات الحدود والسلوك من DIS-101,اختبارات الحدود والسالب والخارج عن النطاق وتكافؤ المرجع,جزئي — get/set/index فقط؛ slice لاحقًا,ملفات المصدر
+10,DIS-105,P1,تنفيذ List append/pop/len/iteration,P1,"DIS-103, DIS-104",أنا,نعم,تحديد الـoperations المدعومة حاليًا وعدم إضافة semantics مفترضة,العمليات تتطابق مع Reference Interpreter,مفتوح,ملفات المصدر
+11,DIS-106,P1,GC stress وASan/UBSan لقوائم Native,P0,"DIS-103, DIS-104, DIS-105",أنا + CI,أستطيع إعداد وتشغيل الفحوص المتاحة,تأكيد النتائج على runners محلية/CI إضافية,كل safepoints تمر باختبارات جمع ذاكرة دون use-after-free أو leak غير متوقع,جزئي — C11 GC stress؛ ASan/UBSan لاحقًا,GCC/Clang + GitHub Actions
+12,DIS-107,P1,إغلاق List parity gate,P0,DIS-106,أنا,نعم,قبولك للدلالات العامة عند اختلافها عن المتوقع,نفس النتائج والأخطاء في MIR reference وNative للمجموعة المعتمدة,مفتوح,ملفات المصدر
+13,DIS-201,P2,توثيق Map semantics: keys/hash/equality/iteration,P0,DIS-107,أنا + أنت عند قرار لغة,نعم؛ أحلل السلوك الحالي,تأكيدك لأي تغيير في دلالات المفاتيح,مواصفة محددة للأنواع المسموحة وسلوك المفاتيح والترتيب,مفتوح,ملفات المصدر
+14,DIS-202,P2,تحديد Managed Map layout وtracing,P0,DIS-201,أنا,نعم,لا شيء إلا مراجعة التصميم,كل key/value managed reference تظهر في tracing contract,مفتوح,ملفات المصدر
+15,DIS-203,P2,تنفيذ Managed Map allocation وRoot Maps,P0,DIS-202,أنا,نعم,نتائج اختبارات runtime في بيئة التنفيذ,التخصيص آمن تحت GC stress,مفتوح,GCC/Clang
+16,DIS-204,P2,تنفيذ Map get/set/contains/delete,P0,DIS-203,أنا,نعم,مواصفة DIS-201,اختبارات جميع العمليات والحالات الحدية وتكافؤ المرجع,مفتوح,ملفات المصدر
+17,DIS-205,P2,تنفيذ Map iteration والـbuiltins المرتبطة,P1,DIS-204,أنا,نعم,تأكيد ما يدخل في standard language API,دعم موثق واختبارات parity,مفتوح,ملفات المصدر
+18,DIS-206,P2,Map GC stress وNative parity,P0,"DIS-203, DIS-204, DIS-205",أنا + CI,نعم,CI ونتائج بيئات إضافية,كل maps/mutations آمنة وتطابق المرجع,مفتوح,GCC/Clang + Actions
+19,DIS-301,P3,دعم direct function calls في MIR-to-C,P0,DIS-107,أنا,نعم,قرار ABI موثق إذا استلزم تغييرًا,اختبارات arity/return/errors/nested calls,مفتوح,ملفات المصدر
+20,DIS-302,P3,دعم builtins في MIR-to-C,P1,DIS-301,أنا,نعم,جدول builtins المعتمدة,كل builtin مدعوم أو مرفوض بتشخيص واضح,مفتوح,ملفات المصدر
+21,DIS-303,P3,دعم closures وcaptures,P0,DIS-301,أنا,نعم,حسم lifetime/ownership semantics,اختبارات closure captures وGC roots وrecursion,مفتوح,ملفات المصدر
+22,DIS-304,P3,دعم globals وmodule entry وimports,P0,DIS-301,أنا,نعم,تحديد دعم module/package الحالي,اختبارات imports وentry points والتوافق,مفتوح,ملفات المصدر
+23,DIS-305,P3,إكمال exceptions وunwind cleanup,P0,"DIS-301, DIS-303",أنا,نعم,مراجعة تصميم مسارات الخطأ,كل return/trap/catch/unwind يمر بـLIFO cleanup,مفتوح,GCC/Clang + sanitizers
+24,DIS-306,P3,إغلاق Native MIR-to-C conformance gate,P0,"DIS-302, DIS-303, DIS-304, DIS-305",أنا + CI,نعم,CI وقرار تفعيل Auto-GC لاحقًا,Corpus شامل يمر؛ لا تفعيل تلقائي عام قبل Root Safety,مفتوح,Actions
+25,DIS-401,P4,تصميم MIR-to-Bytecode lowering,P0,DIS-306,أنا,نعم,لا شيء إلا القرارات الدلالية,جدول MIR ops إلى bytecode موثق,مفتوح,ملفات المصدر
+26,DIS-402,P4,تنفيذ MIR-to-Bytecode VM backend,P0,DIS-401,أنا,نعم,تشغيل ومراجعة على المستودع الحي,برامج corpus تعمل عبر VM الجديد,مفتوح,ملفات المصدر
+27,DIS-403,P4,اختبارات التكافؤ للـMIR VM,P0,DIS-402,أنا + CI,نعم,CI,تطابق outputs/errors مع MIR reference والـVM القديم,مفتوح,Actions
+28,DIS-501,P5,تصميم وتنفيذ MIR-to-JavaScript lowering,P0,DIS-306,أنا,نعم,تحديد runtime contract,دعم العمليات المعلنة مع source maps أو diagnostics مناسبة,مفتوح,Node.js
+29,DIS-502,P5,JS parity وmodule/runtime compatibility,P0,DIS-501,أنا + CI,نعم,متصفحات/أنظمة اختبار إضافية عند الحاجة,تطابق corpus مع المرجع وVM وNative,مفتوح,Node.js + Actions
+30,DIS-601,P6,بناء cross-backend conformance corpus,P0,"DIS-403, DIS-502",أنا,نعم,اعتماد مجموعة أمثلة تمثل اللغة التي تريدها,برنامج واحد ينتج النتائج والأخطاء نفسها عبر backends,مفتوح,ملفات المصدر
+31,DIS-602,P6,قرار تقليص أو إزالة AST compatibility bridge,P0,DIS-601,مشترك؛ القرار النهائي لك,أقدم التوصية بالأدلة,موافقتك لأن القرار يؤثر في التوافق,لا إزالة قبل تغطية الميزات وموافقة إصدار واضحة,مفتوح,مراجعة PR
+32,DIS-701,P7,تثبيت benchmark baseline,P1,DIS-601,أنا,أستطيع كتابة benchmarks وتشغيلها هنا,تشغيل على جهازك لمقارنة hardware-specific,قياس startup/throughput/memory/size/compile-time مع وصف workload,مفتوح,محلي + CI
+33,DIS-702,P7,إضافة constant folding وDCE وCSE تدريجيًا,P1,DIS-701,أنا,نعم,قبول التغييرات المؤثرة على semantics,كل optimization لها اختبارات parity وقياس قبل/بعد,مفتوح,ملفات المصدر
+34,DIS-801,P8,توحيد capability profiles وdeny-by-default,P0,DIS-306,أنا + أنت,أستطيع إعداد threat model وتصميم policy,اعتماد حدود الصلاحيات وحالات الاستخدام,تطبيق متسق عبر backends مع اختبارات رفض وسماح,مفتوح,مراجعة تصميم
+35,DIS-802,P8,مراجعة file/network boundary وOS isolation claims,P0,DIS-801,أنا + فاحص مستقل,أستطيع مراجعة المصدر وكتابة tests,اختبار على OS حقيقي ومراجعة مستقلة,لا ادعاء sandbox دون عزل OS واختبارات مناسبة,مفتوح,محلي + مراجعة مستقلة
+36,DIS-803,P8,Dependency audit وstatic analysis,P1,DIS-001,أنا + Actions,أستطيع إعداد الأدوات وتحليل تقاريرها,مراجعة تنبيهات false positives من صاحب المشروع,تقارير CodeQL/Semgrep/pip-audit مفهومة ومعالجة,مفتوح,GitHub Actions
+37,DIS-901,P9,إنشاء standard library support matrix,P1,DIS-601,أنا,نعم,تحديد APIs التي تعد أساسية للنسخة القادمة,كل API لها signature وسلوك ودعم backend واضح,مفتوح,ملفات المصدر
+38,DIS-902,P9,توحيد core/text/collections/math/json/time/path/fs,P1,DIS-901,أنا,نعم,اعتماد أسماء وواجهات عامة عند الحاجة,اختبارات موحدة لكل API في كل backend معلن,مفتوح,ملفات المصدر
+39,DIS-1001,P10,إنشاء LSP server,P1,DIS-601,أنا,نعم؛ أكتب السيرفر واختباراته,تجربة المحرر عندك,diagnostics/completion/hover/definition/rename تعمل,مفتوح,Node.js أو Python + VS Code
+40,DIS-1002,P10,إنشاء VS Code extension,P1,DIS-1001,أنا + أنت,أكتب الامتداد والـpackage,تثبيت وتجربة الامتداد على جهازك,تلوين `.dis` وتشغيل وdiagnostics قابلة للاستخدام,مفتوح,VS Code
+41,DIS-1003,P10,إنشاء debugger وprofiler,P2,DIS-402,أنا,أستطيع بناء أساس VM tooling,اختبارك التفاعلي على جهازك,breakpoints/step/stack + profile report,مفتوح,VS Code
+42,DIS-1004,P10,تثبيت lockfile وreproducible packaging/release,P1,DIS-601,أنا + GitHub,نعم,صلاحية نشر وموافقة إصدار,تثبيت نظيف قابل لإعادة الإنتاج وrelease artifacts موقعة عند اعتمادها,مفتوح,GitHub Releases/Actions
+43,DIS-1101,P11,بناء Defensive log/config analysis framework,P2,"DIS-902, DIS-801",أنا + أنت,نعم ضمن تحليل دفاعي ومصادر اختبار تملكها,تحديد نطاق الأصول المصرح بها,تحليل logs/configs وتقارير قابلة للتكرار,مفتوح,ملفات اختبار محلية
+44,DIS-1102,P11,Device inventory بموافقة وتسجيل واضح,P2,"DIS-801, DIS-1004",أنا + أنت,أستطيع تصميم registry وعمليات محلية محدودة,تعريف سياسة التسجيل والموافقة والإلغاء,أجهزة enrolled فقط، مهام typed محدودة، audit/revoke؛ بلا أوامر عامة عن بعد,مفتوح,مراجعة تصميم
+45,DIS-1201,P12,تنفيذ WASM backend من MIR,P2,"DIS-306, DIS-902",أنا,نعم بعد ثبات ABI وparity,اختيار WASI أو Browser كهدف أول,اختبارات conformance في runtime محدد,مفتوح,Emscripten/WASI SDK + Wasmtime
+46,DIS-1202,P12,بناء Browser playground لـDisarray WASM,P2,DIS-1201,أنا + أنت,أبني الواجهة والمنطق,اختبار المتصفحات وتجربة الاستخدام,playground يعمل ويعرض مخرجات وأخطاء بوضوح,مفتوح,استضافة ويب/متصفح
+47,DIS-1301,P13,تثبيت Grammar ومواصفة اللغة النهائية,P1,DIS-601,أنا + أنت,أعد المواصفة؛ أنت تعتمد سلوك اللغة,قرارات syntax واللغة النهائية,مواصفة يمكن اختبارها آليًا,مفتوح,مراجعة صاحب المشروع
+48,DIS-1302,P13,بدء Self-hosting/bootstrap compiler,P3,"DIS-1301, DIS-1004, DIS-601",أنا + أنت,نعم تدريجيًا بعد استقرار الأساس,تشغيل build وإقرار bootstrap process,compiler يعيد بناء نفسه وتنجح اختبارات cycle,مفتوح,بيئة build مستقرة

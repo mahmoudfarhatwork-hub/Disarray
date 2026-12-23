@@ -1,4 +1,4 @@
-# Disarray 4.0.0a5.post12 — native MIR Unicode string indexing and slicing
+# Disarray 4.0.0a5.post13 — native MIR managed List construction and indexing
 
 **لغة برمجة عامة قيد التطوير: HIR v3، نظام أنواع أولي، MIR v1 مرجعي قابل للتنفيذ، وأساس تجريبي Runtime ABI/Tracing Heap؛ الـ VM/C/JS ما زالت تستخدم جسر توافق AST والـCRT القديم لم يُنقل بعد إلى GC الجديد.**
 
@@ -14,6 +14,12 @@ Disarray لغة imperative ديناميكية ذات فحوص وقت التشغ�
 
 ---
 
+## ما الجديد في v4 Alpha 5.post13
+
+- إضافة إنشاء القوائم المُدارة والقراءة والكتابة بالفهرس في شريحة Native MIR-to-C التجريبية.
+- دعم الفهارس السالبة، ورفض bool كفهرس، وحماية عناصر القائمة الحية عبر Root Maps أثناء تخصيص القائمة.
+- لا يشمل ذلك حتى الآن append/insert/pop أو Map أو iterators أو parity كاملة بين backends.
+
 ## ما الجديد في v4 Alpha 5.post12
 
 - إضافة فهرسة النصوص في Native MIR-to-C مع عدّ Unicode code points وليس UTF-8 bytes؛ الفهارس السالبة مدعومة، بينما bool ليس فهرسًا صالحًا.
@@ -21,7 +27,7 @@ Disarray لغة imperative ديناميكية ذات فحوص وقت التشغ�
 - فهرسة المحرف والتقطيع ينشئان Managed String جديدًا؛ Root Maps تنشر القيم الحية قبل التخصيص، واختبارات Auto-GC stress تؤكد بقاء النصوص المصدرية حية.
 - يقتصر تعريف المحرف على Unicode code point، لا grapheme cluster؛ لا يوجد تطبيع Unicode أو segmentation للمحارف المركبة في هذه الشريحة.
 - دعم فهرسة/تقطيع النص فقط في MIR-to-C؛ فهرسة List/Map وعمليات mutation ما زالت خارج هذا الجزء.
-- نتائج post12: 225 اختبارًا غير Native و3 اختبارات Native في تشغيلين منفصلين؛ 228/228 بالتشغيل المقسّم. تفاصيل الحدود في `docs/PHASE5_POST12_UNICODE_STRINGS_REPORT_AR.md`.
+- تقارير post12/post13 تسجل 228–229 نجاحًا في تشغيلات محلية تاريخية، لكنها ليست حتى الآن مجموعة قبول قابلة لإعادة الإنتاج من هذا الفرع. فرع Alpha الحالي يضم ملفّي اختبار فقط وثلاث دوال اختبار pytest؛ لذلك لا يجوز اعتبار رقم 229 تغطية CI للمشروع كله. يجب نقل مجموعة الاختبارات الكاملة إلى المستودع وتشغيلها في CI قبل ترقية النسخة.
 
 ## ما الجديد في v4 Alpha 5.post11
 
