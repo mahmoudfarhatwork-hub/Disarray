@@ -53,7 +53,7 @@ fn at(items, index) { return items[index] }
 fn put(items, index, value) { items[index] = value return items[index] }
 """
     module, symbols, prefix, command = _module_and_harness(tmp_path, source)
-    body = f\''' 
+    body = f''' 
     DisGC *gc = dis_gc_create();
     if (!gc) return 1;
     DisValue roots[3] = {{ dis_value_null(), dis_value_null(), dis_value_null() }};
@@ -88,7 +88,7 @@ fn put(items, index, value) { items[index] = value return items[index] }
     if (dis_gc_root_pop(gc, &caller) != DIS_GC_OK) return 12;
     dis_gc_destroy(gc);
     puts("native-mir-list: ok"); return 0;
-    \'''
+    '''
     (tmp_path / "harness.c").write_text(prefix + "int main(void) {\n" + body + "\n}\n", encoding="utf-8")
     built = subprocess.run(command, capture_output=True, text=True, check=False)
     assert built.returncode == 0, built.stderr
