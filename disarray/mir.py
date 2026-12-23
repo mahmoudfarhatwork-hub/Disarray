@@ -998,3 +998,75 @@ def verify_function(function: MIRFunction, *, require_ssa=None) -> None:
         if isinstance(value, str) and value.startswith("%"):
             yield value
         elif isinstance(value, (tuple, list)):
+            for item in value:
+                yield from values(item)
+        elif isinstance(value, dict):
+            for item in value.values():
+                yield from values(item)
+
+    predecessors = _predecessors(function)
+    blocks_by_id = {block.id: block for block in function.blocks}
+
+    def check_use(reference, use_block, use_index):
+        if reference in allowed_args or reference in allowed_captures:
+            return
+        if reference.startswith(("%global:", "%undef:")):
+            return
+        definition = definitions.get(reference)
+        if definition is None:
+            raise MIRValidationError(
+                f"Use of undefined SSA value {reference} in {function.name}:{use_block}"
+            )
+        definition_block, definition_index = definition
+        if definition_block not in dom.get(use_block, {use_block}):
+            raise MIRValidationError(
+                f"SSA value {reference} does not dominate use in {function.name}:{use_block}"
+            )
+        if definition_block == use_block and definition_index >= use_index:
+            raise MIRValidationError(
+                f"SSA value {reference} is used before its definition in {function.name}:{use_block}"
+            )
+
+    for block in function.blocks:
+        saw_non_phi = False
+        for index, instruction in enumerate(block.instructions):
+            if instruction.op == "phi":
+                if saw_non_phi:
+                    raise MIRValidationError(f"Phi instruction appears after a non-phi instruction in {block.id}")
+                incoming_predecessors = []
+                for incoming in instruction.args:
+                    if not isinstance(incoming, tuple) or len(incoming) != 2:
+                        raise MIRValidationError(f"Malformed phi input in {block.id}")
+                    predecessor, incoming_value = incoming
+                    if not isinstance(predecessor, str) or predecessor not in predecessors[block.id]:
+                        raise MIRValidationError(f"Invalid phi predecessor {predecessor!r} in {block.id}")
+                    if predecessor in incoming_predecessors:
+                        raise MIRValidationError(f"Duplicate phi predecessor {predecessor} in {block.id}")
+                    incoming_predecessors.append(predecessor)
+                    predecessor_block = blocks_by_id[predecessor]
+                    for reference in values(incoming_value):
+                        check_use(reference, predecessor, len(predecessor_block.instructions))
+                if set(incoming_predecessors) != set(predecessors[block.id]):
+                    raise MIRValidationError(f"Phi inputs do not match CFG predecessors in {block.id}")
+            else:
+                saw_non_phi = True
+                for reference in values(instruction.args):
+                    check_use(reference, block.id, index)
+
+        for reference in values(block.terminator.args):
+            check_use(reference, block.id, len(block.instructions))
+
+
+def verify_mir(module: MIRModule, *, require_ssa=None) -> None:
+    if not isinstance(module, MIRModule):
+        raise MIRValidationError("Expected a MIRModule")
+    if module.version != MIR_VERSION:
+        raise MIRValidationError(
+            f"Unsupported MIR version {module.version}; expected {MIR_VERSION}"
+        )
+    seen_names = set()
+    for function in module.functions:
+        if function.name in seen_names:
+            raise MIRValidationError(f"Duplicate function name: {function.name}")
+        seen_names.add(function.name)
+        verify_function(function, require_ssa=require_ssa)
